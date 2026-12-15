@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>KP AI — Roblox Script Assistant</title>
+<style>
+:root{color-scheme:dark;--bg:#080d19;--panel:#101a2c;--line:#263653;--blue:#3985ff;--cyan:#55d9ff;--muted:#9aabc5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#19366a 0,transparent 55%),var(--bg);color:#f4f7ff;font:15px/1.5 Inter,system-ui,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;gap:12px;padding:8px 2px 34px}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-weight:900;font-size:19px;background:linear-gradient(135deg,#1c4e9c,#48c9ff);box-shadow:0 8px 30px #2378ff55}.brand{font-weight:800;font-size:19px;letter-spacing:.4px}.sub{font-size:11px;color:var(--muted);letter-spacing:1.6px}.online{margin-left:auto;border:1px solid #245c4b;color:#76e5b4;border-radius:30px;padding:5px 10px;font-size:11px}
+.hero{text-align:center;margin:10px auto 28px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(32px,7vw,54px);line-height:1.08;margin:12px 0;background:linear-gradient(90deg,#fff,#79baff,#62e2ff);background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:590px;margin:0 auto}
+.card{background:linear-gradient(160deg,#121f35,#0d1525);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,4vw,26px);box-shadow:0 22px 70px #0007}.label{display:block;font-weight:700;margin:0 0 10px}.textarea{width:100%;min-height:145px;resize:vertical;background:#091222;border:1px solid #2a3c5d;border-radius:14px;color:#fff;padding:15px;font:15px/1.6 inherit;outline:none}.textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3985ff22}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}.chip{border:1px solid #304667;background:#14233b;color:#c5d8f6;padding:7px 12px;border-radius:30px;font-size:12px}.chip:hover{border-color:var(--cyan);color:white}.primary{width:100%;border:0;border-radius:13px;padding:15px;background:linear-gradient(90deg,#2869e8,#27a9ef);color:white;font-size:15px;font-weight:850;letter-spacing:.5px;cursor:pointer;box-shadow:0 8px 25px #176ce655}.primary:disabled{opacity:.55;cursor:wait}.hint{color:var(--muted);font-size:12px;text-align:center;margin:12px 0 0}.output{margin-top:20px;display:none}.outhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.outhead h2{font-size:16px;margin:0}.copy{background:#1a2d4b;color:#dceaff;border:1px solid #35527b;border-radius:9px;padding:8px 12px;font-weight:700}.code{white-space:pre-wrap;overflow-wrap:anywhere;background:#070d17;border:1px solid #263653;border-radius:12px;padding:16px;color:#c7e5ff;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:420px;overflow:auto}.status{font-size:13px;color:#9db2d1;margin-top:12px;min-height:20px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.feature{border:1px solid #20314d;background:#0d1728;border-radius:14px;padding:14px}.feature b{display:block;margin-bottom:4px}.feature span{color:var(--muted);font-size:12px}.foot{text-align:center;color:#71839f;font-size:11px;margin-top:26px}
+@media(max-width:600px){.features{grid-template-columns:1fr}.top{padding-bottom:25px}.hero p{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">KP</div><div><div class="brand">KP AI</div><div class="sub">ROBLOX SCRIPT ASSISTANT</div></div>
+    <div class="online">● READY</div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">CREATE • EDIT • LEARN</div>
+    <h1>Build with KP AI</h1>
+    <p>Trợ lý hỗ trợ viết, giải thích và chỉnh sửa Lua/Luau cho Roblox Studio.</p>
+  </section>
+  <main class="card">
+    <label class="label" for="prompt">Bạn muốn tạo hoặc chỉnh sửa gì?</label>
+    <textarea id="prompt" class="textarea" placeholder="Ví dụ: Tạo menu Roblox có thể kéo thả, nút đóng/mở và giao diện màu đen xanh neon..."></textarea>
+    <div class="chips">
+      <button class="chip" data-prompt="Tạo giao diện menu Roblox Lua có thể kéo thả.">Menu UI</button>
+      <button class="chip" data-prompt="Giải thích đoạn code Luau này và tìm lỗi giúp tôi: ">Sửa lỗi Lua</button>
+      <button class="chip" data-prompt="Tạo một ví dụ LocalScript Roblox Studio an toàn, có chú thích rõ ràng.">LocalScript</button>
+      <button class="chip" data-prompt="Giải thích cách dùng RemoteEvent trong Roblox Studio bằng ví dụ.">Học Luau</button>
+    </div>
+    <button class="primary" id="generate">✦ GENERATE SCRIPT</button>
+    <p class="hint">Không nhập mật khẩu, cookie, token hoặc thông tin tài khoản Roblox.</p>
+    <section class="output" id="output">
+      <div class="outhead"><h2>✦ Kết quả từ KP AI</h2><button class="copy" id="copy">COPY CODE</button></div>
+      <pre class="code" id="code"></pre>
+    </section>
+    <div class="status" id="status" role="status"></div>
+  </main>
+  <section class="features">
+    <div class="feature"><b>⌘ Lua / Luau</b><span>Hỗ trợ viết và giải thích code Roblox.</span></div>
+    <div class="feature"><b>✎ Edit Script</b><span>Phân tích và chỉnh sửa đoạn code bạn cung cấp.</span></div>
+    <div class="feature"><b>▣ Mobile Ready</b><span>Giao diện tương thích điện thoại và máy tính.</span></div>
+  </section>
+  <footer class="foot">KP AI • Fan-made assistant concept • Không liên kết với Roblox Corporation.</footer>
+</div>
+<script>
+const promptBox=document.getElementById('prompt'), statusBox=document.getElementById('status');
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{promptBox.value=b.dataset.prompt;promptBox.focus()}));
+document.getElementById('generate').addEventListener('click',async()=>{
+ const prompt=promptBox.value.trim(); if(!prompt){statusBox.textContent='Hãy nhập yêu cầu trước nhé.';return}
+ const btn=document.getElementById('generate');btn.disabled=true;btn.textContent='ĐANG XỬ LÝ...';statusBox.textContent='Đang kết nối dịch vụ AI...';
+ try{
+  const res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
+  if(!res.ok) throw new Error('API chưa được cấu hình hoặc đang gặp lỗi.');
+  const data=await res.json();const result=data.code||data.answer||data.output;
+  if(!result) throw new Error('Dịch vụ chưa trả về nội dung.');
+  document.getElementById('code').textContent=result;document.getElementById('output').style.display='block';statusBox.textContent='Hoàn tất!';
+ }catch(e){statusBox.textContent='KP AI chưa được kết nối máy chủ AI. Cần cấu hình /api/generate và API key ở phía máy chủ để tạo code thật.'}
+ finally{btn.disabled=false;btn.textContent='✦ GENERATE SCRIPT'}
+});
+document.getElementById('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(document.getElementById('code').textContent);statusBox.textContent='Đã sao chép code!'}
+ catch(e){statusBox.textContent='Không sao chép được tự động. Hãy chọn và sao chép code.'}
+});
+</script>
+</body>
+</html>
